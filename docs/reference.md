@@ -127,6 +127,14 @@ Required selectors for herdr 0.8.2:
 | `worktree.list`, `create`, `open`         | exactly one of `workspace_id` or `cwd`       |
 | `pane.list`, `tab.list`                   | the filters stay optional                    |
 
+herdr 0.9.0 adds optional params. The loader accepts them. herdr 0.8.2 ignores a field it does not know.
+
+| Method                                             | Param                                                          |
+| -------------------------------------------------- | -------------------------------------------------------------- |
+| `workspace.close`                                  | `close_group` closes linked worktree workspaces too. On 0.9.0+ herdr fails with `workspace_group_close_required` without it |
+| `workspace.create`                                 | `source_workspace_id` creates the workspace from that layout    |
+| `worktree.list`, `create`, `open`, `remove`        | `trust_repository`                                             |
+
 ### `workflow:`
 
 ```yaml

@@ -114,6 +114,22 @@ func TestValidateHerdrInvocation(t *testing.T) {
 			params: map[string]any{"cwd": "/repo"},
 		},
 		{
+			name:   "herdr 0.9 workspace group close",
+			method: "workspace.close",
+			params: map[string]any{"workspace_id": "w1", "close_group": true},
+		},
+		{
+			name:    "herdr 0.9 close group type",
+			method:  "workspace.close",
+			params:  map[string]any{"workspace_id": "w1", "close_group": "yes"},
+			wantErr: "workspace.close: param 'close_group' expects boolean",
+		},
+		{
+			name:   "herdr 0.9 worktree trust",
+			method: "worktree.open",
+			params: map[string]any{"cwd": "/repo", "trust_repository": true},
+		},
+		{
 			name:    "swap needs a pair",
 			method:  "pane.swap",
 			wantErr: "pane.swap: needs direction with pane_id, or both source_pane_id and target_pane_id — raw herdr calls never fall back to live herdr focus",
